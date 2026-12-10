@@ -4,4 +4,10 @@ A visual study of interior PDE sampling, measurement locations, and analytical s
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NarjesMalekjani/PINN-PDE-Workshop/blob/main/04_Sampling_and_Sensitivity/04_Collocation_and_Sensor_Placement.ipynb)
 
-The notebook is self-contained and can be run independently in Google Colab. Select **File → Save a copy in Drive**, then **Runtime → Run all**.
+## Recorded result preview
+
+Recorded comparison of sensor designs, collocation density and parameter estimation.
+
+![Recorded result preview](results/validated_sensitivity_comparison.png)
+
+This is a saved reference output from a previous integrated Colab run. Run the standalone notebook to generate a fresh result in your own Colab session.

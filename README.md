@@ -6,7 +6,7 @@ An independent, practical learning resource introducing Physics-Informed Neural 
 
 ## What this repository contains
 
-Five self-contained notebooks form a progressive learning path. Each notebook can be opened and run independently in Google Colab; no notebook depends on variables or files created by another notebook.
+Five self-contained notebooks form a progressive learning path. Each notebook can be opened and run independently in Google Colab; no notebook depends on variables or files created by another notebook. Each technical module also includes a clearly labelled recorded-result preview so that readers can inspect representative outputs directly on GitHub.
 
 | Module | Notebook | Main content |
 |---|---|---|
