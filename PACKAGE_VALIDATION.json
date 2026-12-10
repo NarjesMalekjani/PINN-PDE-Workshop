@@ -1,0 +1,59 @@
+{
+  "notebooks": [
+    {
+      "notebook": "01_Introduction/01_PINN_Concepts.ipynb",
+      "cells": 11,
+      "code_cells": 5,
+      "syntax_errors": [],
+      "placeholders": [],
+      "saved_errors": []
+    },
+    {
+      "notebook": "02_Forward_Problem/02_Heat_Equation_Forward_PINN.ipynb",
+      "cells": 11,
+      "code_cells": 5,
+      "syntax_errors": [],
+      "placeholders": [],
+      "saved_errors": []
+    },
+    {
+      "notebook": "03_Inverse_Problem/03_Thermal_Diffusivity_Inverse_PINN.ipynb",
+      "cells": 11,
+      "code_cells": 5,
+      "syntax_errors": [],
+      "placeholders": [],
+      "saved_errors": []
+    },
+    {
+      "notebook": "04_Sampling_and_Sensitivity/04_Collocation_and_Sensor_Placement.ipynb",
+      "cells": 9,
+      "code_cells": 4,
+      "syntax_errors": [],
+      "placeholders": [],
+      "saved_errors": []
+    },
+    {
+      "notebook": "05_Validation_and_Limitations/05_PINN_Validation_and_Failure_Modes.ipynb",
+      "cells": 10,
+      "code_cells": 4,
+      "syntax_errors": [],
+      "placeholders": [],
+      "saved_errors": []
+    }
+  ],
+  "missing_local_links": [],
+  "figures": [
+    "validated_sensitivity_comparison.png",
+    "05_sensor_sensitivity.png",
+    "02_heat_equation_reference.png",
+    "validated_forward_temperature_field.png",
+    "03_collocation_points.png",
+    "validated_inverse_pinn_result.png",
+    "validated_forward_pinn_comparison.png",
+    "01_data_driven_vs_pinn.png",
+    "validated_initial_condition_ablation.png",
+    "04_forward_vs_inverse.png"
+  ],
+  "historical_results_provenance": "Extracted from the user's saved successful Colab execution; not freshly executed during package assembly.",
+  "tensorflow_fresh_execution": "Not performed in this environment because TensorFlow is unavailable here."
+}
