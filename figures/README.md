@@ -1,8 +1,8 @@
-# Figure assets
+# Concept figures
 
-- `01_data_driven_vs_pinn.png`: conceptual architecture diagram.
-- `02_heat_equation_reference.png`: analytical heat-equation field and profiles.
-- `03_collocation_points.png`: 64 illustrative interior collocation points; actual training can use more.
-- `04_forward_vs_inverse.png`: conceptual comparison of forward and inverse problems.
-- `05_sensor_sensitivity.png`: analytical sensitivity map and two sensor layouts.
-- `validated_*.png`: plots extracted from the user's previously saved, successfully executed Colab notebook. These are historical run snapshots, not fresh runs of the separate notebooks in this package.
+Static illustrations used in Module 01 (drawn with matplotlib; source: maintainers only).
+
+- `01_ann_vs_pinn.png` — conventional neural network versus PINN, with network structure, AD block, loss terms and backpropagation.
+- `02_ad_and_backprop.png` — the two uses of reverse-mode automatic differentiation: derivatives w.r.t. inputs (PDE residual) and w.r.t. parameters (training).
+- `03_points_and_loss_terms.png` — collocation, initial-condition, boundary and sensor points with their loss terms.
+- `04_forward_vs_inverse.png` — forward versus inverse problem.

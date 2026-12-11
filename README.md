@@ -1,152 +1,59 @@
-# Physics-Informed Neural Networks for Engineering Applications
+# Physics-Informed Neural Networks (PINNs) for Engineering PDEs — a fundamentals workshop
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NarjesMalekjani/PINN-PDE-Workshop/blob/main/colab/01_PINN_Concepts.ipynb)
 
-An independent, practical learning resource introducing Physics-Informed Neural Networks (PINNs) for solving engineering partial differential equations (PDEs), using TensorFlow and Google Colab.
+A hands-on introduction to PINNs for participants with **no previous PINN experience**.
+Basic Python and a first course in differential equations are enough. Everything runs in
+Google Colab on a CPU; no installation is needed. Every line of code is commented.
 
-## What this repository contains
+## Modules
 
-Five modules form a progressive learning path. Each module has a **GitHub reference notebook**
-with saved outputs and a **Colab participant notebook** with no saved computational outputs.
-Each notebook is self-contained and can run without opening another module first.
-
-| Module | Read with results on GitHub | Run your own copy | Main content |
+| # | Notebook | What you learn | Run time (Colab CPU) |
 |---|---|---|---|
-| 01 | [PINN Concepts](01_Introduction/01_PINN_Concepts.ipynb) | [Open in Colab](https://colab.research.google.com/github/NarjesMalekjani/PINN-PDE-Workshop/blob/main/colab/01_PINN_Concepts.ipynb) | Concept diagrams, the heat equation, collocation points, forward and inverse problems |
-| 02 | [Forward Heat Equation](02_Forward_Problem/02_Heat_Equation_Forward_PINN.ipynb) | [Open in Colab](https://colab.research.google.com/github/NarjesMalekjani/PINN-PDE-Workshop/blob/main/colab/02_Heat_Equation_Forward_PINN.ipynb) | Train a TensorFlow PINN and compare its field with the analytical solution |
-| 03 | [Inverse Thermal Diffusivity](03_Inverse_Problem/03_Thermal_Diffusivity_Inverse_PINN.ipynb) | [Open in Colab](https://colab.research.google.com/github/NarjesMalekjani/PINN-PDE-Workshop/blob/main/colab/03_Thermal_Diffusivity_Inverse_PINN.ipynb) | Use synthetic measurements to estimate one unknown PDE coefficient |
-| 04 | [Sampling and Sensor Placement](04_Sampling_and_Sensitivity/04_Collocation_and_Sensor_Placement.ipynb) | [Open in Colab](https://colab.research.google.com/github/NarjesMalekjani/PINN-PDE-Workshop/blob/main/colab/04_Collocation_and_Sensor_Placement.ipynb) | Explore analytical sensitivity and compare collocation layouts |
-| 05 | [Validation and Limitations](05_Validation_and_Limitations/05_PINN_Validation_and_Failure_Modes.ipynb) | [Open in Colab](https://colab.research.google.com/github/NarjesMalekjani/PINN-PDE-Workshop/blob/main/colab/05_PINN_Validation_and_Failure_Modes.ipynb) | Compare analytical fields and define a reusable validation helper |
+| 01 | [PINN concepts](01_Introduction/01_PINN_Concepts.ipynb) · [Colab](https://colab.research.google.com/github/NarjesMalekjani/PINN-PDE-Workshop/blob/main/colab/01_PINN_Concepts.ipynb) | neural-network recap, ANN vs PINN, automatic differentiation, backpropagation, PDE residual, loss terms, forward/inverse problems | < 1 min |
+| 02 | [Forward PINN](02_Forward_Problem/02_Heat_Equation_Forward_PINN.ipynb) · [Colab](https://colab.research.google.com/github/NarjesMalekjani/PINN-PDE-Workshop/blob/main/colab/02_Heat_Equation_Forward_PINN.ipynb) | solve the 1-D heat equation without any measurements | ~1 min |
+| 03 | [Inverse PINN](03_Inverse_Problem/03_Thermal_Diffusivity_Inverse_PINN.ipynb) · [Colab](https://colab.research.google.com/github/NarjesMalekjani/PINN-PDE-Workshop/blob/main/colab/03_Thermal_Diffusivity_Inverse_PINN.ipynb) | identify an unknown diffusion coefficient from 60 sensor values | ~1 min |
+| 04 | [Collocation and sensors](04_Sampling_and_Sensitivity/04_Collocation_and_Sensor_Placement.ipynb) · [Colab](https://colab.research.google.com/github/NarjesMalekjani/PINN-PDE-Workshop/blob/main/colab/04_Collocation_and_Sensor_Placement.ipynb) | why sensor position matters; collocation vs measurement points | < 1 min |
+| 05 | [Validation and failure](05_Validation_and_Limitations/05_PINN_Validation_and_Failure_Modes.ipynb) · [Colab](https://colab.research.google.com/github/NarjesMalekjani/PINN-PDE-Workshop/blob/main/colab/05_PINN_Validation_and_Failure_Modes.ipynb) | train with and without the initial condition; independent checks | ~2 min |
 
-## How to use
+The notebooks in the module folders contain saved outputs for reading on GitHub.
+The copies in **colab/** are identical but without outputs: open one, choose
+**File → Save a copy in Drive**, and run the cells from top to bottom (**Shift + Enter**).
+If you received a ZIP file, use **Colab → File → Upload notebook** and pick a file from **colab/**.
 
-### Read the examples on GitHub
-
-Choose **Read with results on GitHub** in the table above to see the explanations,
-saved figures and example results. No execution is needed to read this version.
-
-### Work through a module in Google Colab
-
-1. Choose **Open in Colab** for the module you want to explore.
-2. Select **File → Save a copy in Drive** if you want to keep your own working copy.
-3. Click **Connect** and use a Python CPU runtime.
-4. Read the explanations and run the code cells in order, using the play button or **Shift + Enter**.
-5. Inspect the plots and values produced by your run. After reading the module, you can also use **Runtime → Run all**.
-6. Change an experiment setting and rerun from that section onward, including training and evaluation when applicable.
-
-**What you see when you open Colab:** explanations, complete runnable code and the two
-static concept diagrams in Module 01. Training logs, computed plots and numerical estimates are absent and appear as you execute
-the relevant cells. Historical reference-result previews are omitted from this version.
-
-The concept diagrams **Data-driven vs PINN** and **Forward vs Inverse** are supplied as
-illustrations. Participants do not need to run or edit the code that drew them.
-
-No local Python or TensorFlow installation is needed for a hosted Colab runtime.
-The first code cell checks the required packages and installs a missing package if necessary.
-
-### Open a downloaded notebook
-
-If you received the workshop as a ZIP, open **Colab → File → Upload notebook** and select
-one notebook from the **colab/** folder. Each file contains everything needed for that module,
-including its static illustrations.
-
-GitHub-backed Colab links require access to the repository. If the repository is private
-and a participant cannot open it, share the participant notebook file directly.
-
-## Running locally (optional)
-
-For a local Jupyter environment, see [`requirements_local.txt`](requirements_local.txt). Google Colab users do not need this file.
-
-## Scientific example
-
-The forward and inverse notebooks use the one-dimensional transient heat equation
+## The example problem
 
 $$
-T_t = \alpha T_{xx},
-\qquad 0\leq x\leq 1,\quad 0\leq t\leq 1,
+\frac{\partial T}{\partial t}=\alpha\frac{\partial^2T}{\partial x^2},\qquad
+T(x,0)=\sin(\pi x),\qquad T(0,t)=T(1,t)=0,\qquad 0\le x,t\le1,
 $$
 
-with initial and boundary conditions
+with the dimensionless coefficient $\alpha=0.2$ and the analytical solution
+$T=\sin(\pi x)\,e^{-\alpha\pi^2t}$, which is used only to check the PINN.
 
-$$
-T(x,0)=\sin(\pi x),\qquad T(0,t)=T(1,t)=0.
-$$
+## Concept figures
 
-Here, position, time and temperature are normalized, and the code variable $\alpha=0.20$ is a dimensionless diffusion coefficient. It is not a diffusivity in SI units without a specified dimensional scale.
+![ANN versus PINN](figures/01_ann_vs_pinn.png)
+![Automatic differentiation and backpropagation](figures/02_ad_and_backprop.png)
+![Training points and loss terms](figures/03_points_and_loss_terms.png)
+![Forward and inverse problems](figures/04_forward_vs_inverse.png)
 
-For this illustrative problem, the analytical solution is
+## For maintainers
 
-$$
-T(x,t)=\sin(\pi x)\exp(-\alpha\pi^2t).
-$$
+Edit and execute the notebooks in the module folders, then run
+`python scripts/build_colab_notebooks.py` to regenerate the participant copies in **colab/**
+(see [scripts/README.md](scripts/README.md)). For a local installation see
+[`requirements_local.txt`](requirements_local.txt).
 
-Synthetic measurements are generated from this analytical solution in the inverse notebook, so parameter-recovery errors can be evaluated against a known reference. These demonstrations are educational examples, not claims of general PINN performance.
+## Key references
 
-## Selected visualizations
+- Raissi, Perdikaris, Karniadakis, *J. Comput. Phys.* 378 (2019) 686–707.
+- Karniadakis et al., *Physics-informed machine learning*, *Nat. Rev. Phys.* 3 (2021) 422–440.
+- Baydin et al., *Automatic differentiation in machine learning: a survey*, *JMLR* 18 (2018) 1–43.
+- Cai et al., *Physics-informed neural networks for heat transfer problems*, *J. Heat Transfer* 143 (2021) 060801.
 
-### Learning architectures
-![Data-driven and physics-informed learning](figures/01_data_driven_vs_pinn.png)
+The full reference list is at the end of Module 01.
 
-### Heat-transfer field
-![Analytical heat-equation temperature field](figures/02_heat_equation_reference.png)
+## Licence and citation
 
-### Collocation sampling
-![Interior collocation points](figures/03_collocation_points.png)
-
-### Forward and inverse problems
-![Forward and inverse PINN problems](figures/04_forward_vs_inverse.png)
-
-### Sensor sensitivity
-![Thermal diffusivity sensitivity and sensor locations](figures/05_sensor_sensitivity.png)
-
-## Reproducibility and saved results
-
-- The five module folders contain reference notebooks with saved computational outputs.
-- The **colab/** folder contains the corresponding participant notebooks: complete code, empty outputs and no precomputed result previews.
-- The two concept diagrams in Module 01 are static illustrations in both versions.
-- Modules 02 and 03 train PINNs. Module 04 explores analytical sensitivity and sampling. Module 05 compares analytical fields and defines a validation helper.
-- Historical integrated-workshop comparisons are separately labelled as recorded reference material. Modules 04 and 05 do not reproduce those older training experiments.
-- For the exact checks performed on this package, see **PACKAGE_VALIDATION.json**.
-- After editing or executing a reference notebook, maintainers can regenerate the participant copies with **python scripts/build_colab_notebooks.py**. See [maintenance notes](scripts/README.md).
-
-## Repository structure
-
-```text
-PINN-PDE-Workshop/
-├── README.md
-├── LICENSE
-├── .gitignore
-├── requirements_local.txt
-├── 01_Introduction/
-├── 02_Forward_Problem/
-├── 03_Inverse_Problem/
-├── 04_Sampling_and_Sensitivity/
-├── 05_Validation_and_Limitations/
-├── colab/                 # Participant copies, no saved computational outputs
-├── scripts/               # Maintainer utility
-├── figures/
-├── results/
-├── slides/
-└── resources/
-```
-
-## Citation and reuse
-
-This repository is intended as an educational resource. If you reuse the notebooks or figures, please cite the repository URL and acknowledge the author. See the MIT license for reuse terms.
-
-
-## Recorded Colab run snapshots
-
-The following plots are taken from the previously executed integrated notebook and are provided as reference evidence. See [`results/validated_colab_run.md`](results/validated_colab_run.md) for numerical values and provenance.
-
-### Forward PINN
-![Previously recorded forward PINN result](results/validated_forward_pinn_comparison.png)
-
-### Inverse PINN
-![Previously recorded inverse PINN result](results/validated_inverse_pinn_result.png)
-
-### Sampling and sensitivity comparisons
-![Previously recorded sensitivity comparison](results/validated_sensitivity_comparison.png)
-
-### Why the initial condition matters
-![Previously recorded initial-condition ablation](results/validated_initial_condition_ablation.png)
+MIT licence. If you reuse the material, please cite this repository and its author.

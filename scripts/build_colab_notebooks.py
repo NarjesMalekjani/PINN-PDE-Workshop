@@ -30,9 +30,8 @@ def participant_copy(source_path):
             continue
         if "reference-version-note" in tags:
             cell["source"] = [
-                "**Participant version.** This notebook starts without saved computational "
-                "outputs. Run the cells in order to generate your own plots and results. "
-                "The concept diagrams in Module 01 are reading material and need no execution.\n"
+                "*Participant copy: run the cells from top to bottom (Shift + Enter) "
+                "to produce your own results.*\n"
             ]
             metadata["tags"] = ["participant-version-note"]
         if cell["cell_type"] == "code":
@@ -47,10 +46,11 @@ def participant_copy(source_path):
             image_bytes = (ROOT / illustration).read_bytes()
             encoded = base64.b64encode(image_bytes).decode("ascii")
             alt = metadata["workshop"]["alt"]
+            caption = metadata["workshop"].get("caption", "")
             cell["source"] = [
                 f"![{alt}](data:image/png;base64,{encoded})\n",
                 "\n",
-                "*Concept illustration — no drawing code is required.*\n",
+                caption,
             ]
         cells.append(cell)
     notebook["cells"] = cells
