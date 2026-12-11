@@ -37,3 +37,12 @@ Removing the initial condition increased the recorded field error by a factor of
 - Sensor placement affected identifiability strongly in this example.
 - The poor-initial-guess case eventually recovered the parameter within the recorded training budget, but required more optimization steps than baseline.
 - These results are illustrative. Re-run the standalone notebooks to obtain fresh results in the current runtime.
+
+
+## Relationship to the standalone participant notebooks
+
+These are historical results from the integrated notebook. The standalone Module 04
+explores analytical sensitivity and sampling; Module 05 compares analytical fields and
+defines a reusable validation helper. Running those modules does not retrain the
+historical comparison cases or initial-condition ablation shown here.
+Participant notebooks omit these recorded figures and precomputed numerical summaries.
